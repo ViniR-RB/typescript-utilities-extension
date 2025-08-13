@@ -1,0 +1,22 @@
+{
+  "TypeScript Class": {
+    "prefix": "ts-class",
+    "body": [
+      "export default class ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/} {",
+      "\tconstructor() {",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ],
+    "description": "Cria uma classe TypeScript com export default usando o nome do arquivo em PascalCase"
+  },
+  "TypeScript Interface": {
+    "prefix": "ts-interface",
+    "body": [
+      "export default interface ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Cria uma interface TypeScript com export default usando o nome do arquivo em PascalCase"
+  }
+}

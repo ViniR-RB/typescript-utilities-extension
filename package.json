@@ -1,0 +1,62 @@
+{
+  "name": "typescript-utilities-extension",
+  "displayName": "TypeScript Utilities",
+  "description": "Extensão para snippets TypeScript e quick fixes para implementação automática de interfaces",
+  "version": "1.0.0",
+  "publisher": "ViniciusRoosevelt",
+  "author": "Vinicius Roosevelt",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ViniR-RB/typescript-utilities-extension"
+  },
+  "keywords": [
+    "typescript",
+    "snippets",
+    "interface",
+    "class",
+    "quick-fix",
+    "productivity"
+  ],
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Snippets",
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:typescript"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "snippets": [
+      {
+        "language": "typescript",
+        "path": "./snippets/typescript.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "typescript-utilities.implementInterface",
+        "title": "Implement Interface in new file"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "eslint": "^8.28.0",
+    "typescript": "^4.9.4"
+  }
+}
